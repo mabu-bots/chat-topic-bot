@@ -1,0 +1,15 @@
+[Unit]
+Description=chat-topic-bot Discord bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/chat-topic-bot
+EnvironmentFile=/opt/chat-topic-bot/.env
+ExecStart=/usr/bin/node dist/src/index.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
